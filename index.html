@@ -9,8 +9,8 @@
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b0d;color:#f6f1e8}
 body{font-family:Georgia,'Times New Roman',serif}
 .scene{position:relative;width:100%;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:radial-gradient(ellipse at 50% 49%,#18312e 0%,#0c191a 47%,#070b0d 100%)}
-#particles{position:absolute;inset:0;width:100%;height:100%;display:block}
-#portrait{position:absolute;z-index:1;left:50%;top:50%;width:min(88vw,470px);height:62vh;object-fit:contain;transform:translate(-50%,-50%);opacity:0;filter:none;transition:opacity 1.8s ease}
+#particles{position:absolute;z-index:1;inset:0;width:100%;height:100%;display:block}
+#portrait{position:absolute;z-index:2;left:50%;top:50%;width:min(88vw,470px);height:62vh;object-fit:contain;transform:translate(-50%,-50%);opacity:0;filter:none;transition:opacity 1.8s ease}
 #portrait.fallback,#portrait.revealed{opacity:1}
 .vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,7,8,.28),transparent 25%,transparent 73%,rgba(3,7,8,.4))}
 .brand{position:absolute;z-index:3;top:max(22px,env(safe-area-inset-top));left:0;right:0;text-align:center;color:#aab9ae;font:9px Arial,sans-serif;letter-spacing:.29em;text-transform:uppercase}
@@ -65,7 +65,7 @@ function makeParticles(){
   const i=(y*sample.width+x)*4;if(pixels[i+3]<80)continue;
   particles.push({x:rand(-w*.18,w*1.18),y:rand(-h*.12,h*1.12),tx:left+x*scale,ty:top+y*scale,vx:0,vy:0,r:rand(.75,1.35),color:'rgba('+pixels[i]+','+pixels[i+1]+','+pixels[i+2]+','+rand(.78,1)+')',phase:rand(0,6.28)});
  }
- ready=particles.length>0;startedAt=performance.now();
+ ready=particles.length>0;if(!startedAt)startedAt=performance.now();
  if(!ready){img.classList.add('fallback');status.textContent='a little moment, just for you';}
  else status.textContent='watch the little lights find their way';
  if(!raf)raf=requestAnimationFrame(draw);
@@ -74,13 +74,13 @@ function draw(now){
  ctx.clearRect(0,0,w,h);
  for(const s of stars){ctx.fillStyle='rgba(232,206,145,'+(s.a*(.65+.35*Math.sin(now*.001+s.phase)))+')';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}
  if(ready){
-  const progress=Math.min(1,(now-startedAt)/8500),ease=1-Math.pow(1-progress,3);
+  const progress=Math.min(1,(now-startedAt)/11000),ease=1-Math.pow(1-progress,3);
   for(const p of particles){
    p.vx+=(p.tx-p.x)*(.018+ease*.025);p.vy+=(p.ty-p.y)*(.018+ease*.025);p.vx*=.78;p.vy*=.78;p.x+=p.vx;p.y+=p.vy;
-   ctx.globalAlpha=progress<1?.98:.78+.22*Math.sin(now*.0018+p.phase);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+   ctx.globalAlpha=progress<1?.98:.35+.15*Math.sin(now*.0018+p.phase);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
   }
   ctx.globalAlpha=1;
-  if(progress>=1&&!shown){shown=true;img.classList.add('revealed');status.classList.add('hide');setTimeout(()=>message.classList.add('show'),1900);}
+  if(progress>=1&&!shown){shown=true;img.classList.add('revealed');status.classList.add('hide');canvas.style.opacity='0';canvas.style.transition='opacity 1.8s ease';setTimeout(()=>message.classList.add('show'),1900);}
  }
  raf=requestAnimationFrame(draw);
 }
