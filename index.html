@@ -74,13 +74,13 @@ function draw(now){
  ctx.clearRect(0,0,w,h);
  for(const s of stars){ctx.fillStyle='rgba(232,206,145,'+(s.a*(.65+.35*Math.sin(now*.001+s.phase)))+')';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}
  if(ready){
-  const progress=Math.min(1,(now-startedAt)/11000),ease=1-Math.pow(1-progress,3);
+  const progress=Math.min(1,(now-startedAt)/14000),ease=1-Math.pow(1-progress,3);
   for(const p of particles){
    p.vx+=(p.tx-p.x)*(.018+ease*.025);p.vy+=(p.ty-p.y)*(.018+ease*.025);p.vx*=.78;p.vy*=.78;p.x+=p.vx;p.y+=p.vy;
-   ctx.globalAlpha=progress<1?.98:.35+.15*Math.sin(now*.0018+p.phase);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+   ctx.globalAlpha=progress<1?.98:.55+.12*Math.sin(now*.0018+p.phase);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
   }
   ctx.globalAlpha=1;
-  if(progress>=1&&!shown){shown=true;img.classList.add('revealed');status.classList.add('hide');canvas.style.opacity='0';canvas.style.transition='opacity 1.8s ease';setTimeout(()=>message.classList.add('show'),1900);}
+  if(progress>=1&&!shown){shown=true;img.classList.add('revealed');img.style.opacity='1';img.style.zIndex='2';canvas.style.transition='opacity 2.2s ease';canvas.style.opacity='0';status.classList.add('hide');setTimeout(()=>message.classList.add('show'),2200);}
  }
  raf=requestAnimationFrame(draw);
 }
