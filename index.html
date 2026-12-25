@@ -8,10 +8,8 @@
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d18;color:#fff}body{font-family:"DM Sans",sans-serif}
 .scene{position:relative;width:100%;height:100svh;min-height:500px;overflow:hidden;background:radial-gradient(ellipse at 50% 57%,#1b2942 0%,#101a2d 48%,#060a13 100%)}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.window{position:absolute;left:8%;right:8%;top:19%;height:61%;border:1px solid #a9c0d322;z-index:0;pointer-events:none}
-.window:before,.window:after{content:"";position:absolute;background:#a9c0d322}.window:before{left:50%;top:0;bottom:0;width:1px}.window:after{left:0;right:0;top:53%;height:1px}
 .floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,#090e19 30%,#060910);z-index:0}
-.art{position:absolute;z-index:1;left:50%;top:51%;width:min(94vw,760px);height:min(66vh,570px);transform:translate(-50%,-50%);overflow:visible}
+.art{position:absolute;z-index:1;left:50%;top:47%;width:min(100vw,760px);height:min(58vh,570px);transform:translate(-50%,-50%);overflow:visible}
 .art svg{width:100%;height:100%;overflow:visible}
 .cat{filter:drop-shadow(0 10px 24px #0008)}
 .greeting{position:absolute;z-index:4;top:6%;left:0;width:100%;text-align:center;opacity:0;transform:translateY(10px);transition:opacity 1.2s ease,transform 1.2s ease;pointer-events:none}
@@ -19,12 +17,12 @@
 .greeting p{margin:5px 0 0;color:#e6c985;font-size:9px;letter-spacing:.48em}
 .tap{position:absolute;z-index:5;bottom:5.5%;left:50%;transform:translateX(-50%);border:1px solid #f0d79a88;border-radius:30px;padding:14px 25px;background:#0b1222dd;color:#f7e8c7;font:500 9px "DM Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:opacity .6s,transform .25s}
 .tap:hover{transform:translateX(-50%) translateY(-2px)}.tap.hide{opacity:0;pointer-events:none}
-@media(max-width:500px){.art{top:53%;width:108vw;height:58vh}.greeting{top:7%}.window{left:5%;right:5%;top:23%;height:54%}.tap{bottom:5%}}
+@media(max-width:500px){.art{top:47%;width:100vw;height:54vh}.greeting{top:7%}.tap{bottom:5%}}
 @media(max-height:620px){.art{height:62vh;top:52%}.greeting{top:3%}.greeting h1{font-size:clamp(48px,8vw,76px)}}
 @media(prefers-reduced-motion:reduce){.greeting,.tap{transition:none}}
 </style></head>
 <body><main class="scene">
-<div class="window"></div><div class="floor"></div>
+<div class="floor"></div>
 <div class="art" aria-label="A cute white kitten with a red bow beside a decorated Christmas tree">
 <svg viewBox="0 0 760 570" role="img">
 <defs>
