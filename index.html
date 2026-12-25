@@ -1,209 +1,24 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#030504">
-<meta name="description" content="A little universe of golden sunflowers, made of light.">
-<title>Bloom — A little universe of flowers</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07110d"><meta name="description" content="A little garden of golden sunshine, made just for you."><title>A Little Sunshine — Bloom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--gold:#e7c36f;--cream:#f7e9bf;--green:#8aa879}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030504;color:#f5f0e6}
-body{font-family:Georgia,"Times New Roman",serif}
-.scene{position:relative;width:100%;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#11170f 0%,#080c08 40%,#020302 100%)}
-#art{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 34%,rgba(0,0,0,.34) 100%),linear-gradient(180deg,rgba(0,0,0,.24),transparent 20%,transparent 78%,rgba(0,0,0,.28))}
-.topline{position:absolute;z-index:2;top:max(24px,env(safe-area-inset-top));left:0;right:0;text-align:center;color:rgba(226,210,165,.65);font:9px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase}
-.intro{position:absolute;z-index:2;top:7.5%;left:0;right:0;text-align:center;padding:0 18px;pointer-events:none;transition:opacity 1.2s,transform 1.2s}
-.eyebrow{font:9px Arial,sans-serif;letter-spacing:.36em;text-transform:uppercase;color:rgba(223,202,145,.72)}
-h1{font-weight:400;font-size:clamp(31px,7vw,54px);line-height:1.04;letter-spacing:-.035em;margin:13px 0 9px;color:#f4edda}
-h1 em{font-style:italic;color:var(--gold)}
-.intro p{margin:0;color:rgba(219,220,195,.65);font:11px/1.7 Arial,sans-serif;letter-spacing:.045em}
-.caption{position:absolute;z-index:2;left:0;right:0;bottom:7.5%;text-align:center;padding:0 20px;opacity:0;transform:translateY(14px);transition:opacity 1.25s,transform 1.25s;pointer-events:none}
-.caption.show{opacity:1;transform:none}
-.rule{width:34px;height:1px;margin:0 auto 15px;background:var(--gold);box-shadow:0 0 12px rgba(231,195,111,.55)}
-.caption h2{margin:0 0 9px;font-weight:400;font-size:clamp(24px,5.8vw,37px);color:#f4ead0}
-.caption p{margin:0;color:rgba(224,220,197,.66);font:11px/1.75 Arial,sans-serif;letter-spacing:.035em}
-.signature{margin-top:15px;color:rgba(231,195,111,.78);font:9px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase}
-.hint{position:absolute;z-index:2;bottom:2.5%;left:0;right:0;text-align:center;color:rgba(207,207,177,.38);font:8px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;transition:opacity .8s}
-.hint.hide{opacity:0}
-@media(min-width:700px){.intro{top:5.5%}.caption{bottom:5.5%}}
-@media(max-height:650px){.intro{top:5%}.caption{bottom:4%}h1{font-size:clamp(28px,6vw,42px)}}
-@media(prefers-reduced-motion:reduce){.caption,.intro{transition:none}}
-</style>
-</head>
-<body>
-<main class="scene">
-<canvas id="art" aria-label="An animated bouquet of golden sunflowers made from glowing particles"></canvas>
-<div class="vignette"></div>
-<div class="topline">a little universe, made of light</div>
-<header class="intro" id="intro">
-<div class="eyebrow">for the moments worth keeping</div>
-<h1>Let yourself<br><em>always bloom.</em></h1>
-<p>A little sunshine, gathered just for you.</p>
-</header>
-<section class="caption" id="caption">
-<div class="rule"></div>
-<h2>Keep finding your sunshine.</h2>
-<p>May life always give you a reason to bloom.</p>
-<div class="signature">with a little warmth</div>
-</section>
-<div class="hint" id="hint">move your cursor through the starlight</div>
-</main>
+:root{--ink:#f5f0df;--muted:#a9b5a4;--gold:#edc96d;--deep:#07110d}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--deep);color:var(--ink)}body{font-family:"DM Sans",sans-serif}.stage{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 66%,#203b25 0%,#122719 28%,#0b1b13 57%,#050c09 100%)}.stage:before,.stage:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}.stage:before{opacity:.22;background-image:radial-gradient(#d9c88e .55px,transparent .7px);background-size:34px 34px;mask-image:linear-gradient(transparent,#000 25%,#000 80%,transparent)}.stage:after{background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.55) 100%)}#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:26px clamp(20px,6vw,76px);color:#b9c3ac;font-size:10px;letter-spacing:.22em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:10px}.brand i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 15px #edc96d}.nav-right{opacity:.65}.content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(22px,4vh,48px) 18px 30px;min-height:calc(100svh - 72px)}.eyebrow{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#d4bb78}h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(43px,8.2vw,82px);font-weight:400;line-height:.99;letter-spacing:-.045em;margin:17px 0 13px;text-shadow:0 4px 40px #0005}h1 em{color:var(--gold);font-weight:400}.sub{max-width:390px;color:#b9c4b4;font-size:13px;line-height:1.8;margin:0}.garden{position:relative;width:min(94vw,680px);height:clamp(300px,46vh,470px);margin:0 auto -3px;display:grid;place-items:center}.garden:before{content:"";position:absolute;width:76%;height:45%;bottom:5%;border-radius:50%;background:#d5a841;filter:blur(65px);opacity:.11}.bouquet{position:relative;width:100%;height:100%;filter:drop-shadow(0 22px 22px #0006);transform:translateY(35px) scale(.86);opacity:0;transition:transform 1.7s cubic-bezier(.18,.75,.22,1),opacity 1.1s}.bloomed .bouquet{transform:translateY(0) scale(1);opacity:1}.bouquet svg{width:100%;height:100%;overflow:visible}.flower{transform-box:fill-box;transform-origin:50% 85%;animation:sway 6s ease-in-out infinite;animation-delay:var(--delay,0s)}.flower:nth-child(2n){animation-duration:7.2s}@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}.stem{fill:none;stroke:#66864c;stroke-width:5;stroke-linecap:round}.leaf{fill:url(#leafGrad);stroke:#8ca56b;stroke-width:1.2}.petal{stroke:#e2ad3c;stroke-width:.8}.flower-center{fill:url(#centerGrad);stroke:#bd8430;stroke-width:2}.message{max-width:470px;margin-top:-2px;opacity:0;transform:translateY(16px);transition:opacity 1s .65s,transform 1s .65s;pointer-events:none}.bloomed .message{opacity:1;transform:none;pointer-events:auto}.message .rule{width:36px;height:1px;background:var(--gold);margin:0 auto 15px;box-shadow:0 0 14px #edc96d88}.message h2{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(26px,4.5vw,38px);margin:0 0 9px}.message p{color:#bac5b4;font-size:12px;line-height:1.8;margin:0}.sign{margin-top:16px;color:#d8bb70;font-size:9px;letter-spacing:.28em;text-transform:uppercase}.action{position:relative;z-index:4;margin:25px auto 0;min-width:190px;border:1px solid #d9bd75a6;border-radius:99px;padding:14px 23px;background:linear-gradient(135deg,#e8c96f,#c99d46);color:#1b2114;font-size:10px;font-weight:600;letter-spacing:.19em;text-transform:uppercase;box-shadow:0 8px 30px #d4a94a22;cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .4s}.action:hover{transform:translateY(-3px);box-shadow:0 12px 36px #d4a94a44}.action:active{transform:scale(.97)}.action:focus-visible{outline:2px solid white;outline-offset:4px}.bloomed .action{opacity:0;pointer-events:none;transform:translateY(8px);height:0;padding-top:0;padding-bottom:0;margin-top:0;min-height:0}.footer{margin-top:auto;padding-top:23px;color:#82917f;font-size:9px;letter-spacing:.2em;text-transform:uppercase}@media(max-height:740px){.content{padding-top:14px}.garden{height:clamp(245px,39vh,350px)}h1{font-size:clamp(38px,7vw,62px)}.nav{padding-top:18px;padding-bottom:12px}}@media(max-width:420px){.nav{font-size:8px;padding-left:18px;padding-right:18px}.garden{height:300px}.sub{font-size:12px}.footer{font-size:8px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head>
+<body><main class="stage" id="stage"><canvas id="sky" aria-hidden="true"></canvas><nav class="nav"><div class="brand"><i></i> LITTLE THINGS</div><div class="nav-right">A GIFT OF SUNSHINE</div></nav><section class="content"><div class="eyebrow">a little something, just for you</div><h1>Sending you<br><em>a little sunshine.</em></h1><p class="sub">Because the world could always use a little more warmth, wonder, and golden moments.</p><div class="garden"><div class="bouquet"><svg id="bouquetSvg" viewBox="0 0 640 430" role="img" aria-label="A hand-arranged bouquet of golden sunflowers"></svg></div></div><section class="message" aria-live="polite"><div class="rule"></div><h2>Keep finding your sunshine.</h2><p>May your days be soft, your heart be light,<br>and may you always have a reason to bloom.</p><div class="sign">made with a little warmth ✦</div></section><button class="action" id="bloomBtn" type="button">✦ &nbsp; Let it bloom &nbsp; ✦</button><div class="footer">somewhere, the sun is always shining</div></section></main>
 <script>
 (()=>{
 "use strict";
-const canvas=document.getElementById("art"),ctx=canvas.getContext("2d",{alpha:true});
-const caption=document.getElementById("caption"),hint=document.getElementById("hint"),intro=document.getElementById("intro");
-let W=0,H=0,D=1,particles=[],stars=[],words=[],raf=0,start=0,assembled=false,pointer={x:-1000,y:-1000,active:false};
-const rand=(a,b)=>a+Math.random()*(b-a);
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const mix=(a,b,t)=>a+(b-a)*t;
-function add(x,y,color,r=1,phase=0,layer=0){particles.push({x:rand(-W*.12,W*1.12),y:rand(-H*.12,H*1.12),tx:x,ty:y,color,r,phase,vx:0,vy:0,layer})}
-function sunflower(cx,cy,scale,rotation){
- const petalColors=["#f3d66f","#e9bf4d","#f8df83","#dcae3c","#f4cf61"];
- const count=23, per=48;
- for(let k=0;k<count;k++){
-  const a=rotation+k*Math.PI*2/count;
-  const length=scale*rand(.37,.49),width=scale*rand(.075,.105);
-  for(let j=0;j<per;j++){
-   const t=(j+.5)/per;
-   const side=rand(-1,1)*Math.sin(Math.PI*t)*width;
-   const bend=Math.sin(t*Math.PI)*scale*.035;
-   const radial=scale*.17+t*length;
-   const x=cx+Math.cos(a)*(radial+bend)-Math.sin(a)*side;
-   const y=cy+Math.sin(a)*(radial+bend)+Math.cos(a)*side*.78;
-   add(x,y,petalColors[(k+j)%petalColors.length],rand(.7,1.45),rand(0,6.28),2);
-  }
- }
- const diskR=scale*.205;
- for(let i=0;i<1150;i++){
-  const rr=diskR*Math.sqrt((i+.5)/1150),a=i*2.399963+rotation;
-  const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.86;
-  const shade=Math.random();
-  add(x,y,shade>.76?"#9c5525":shade>.35?"#66351f":"#3d2419",rand(.55,1.3),rand(0,6.28),3);
- }
- for(let i=0;i<190;i++){
-  const a=rand(0,Math.PI*2),rr=rand(diskR*.7,diskR*1.02);
-  add(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.86,rand(0,1)>.5?"#d69b43":"#b97830",rand(.55,1.1),rand(0,6.28),3);
- }
-}
-function stem(x1,y1,x2,y2,color="#567a48",n=170,r=1){
- for(let i=0;i<n;i++){const t=rand(0,1),x=mix(x1,x2,t)+rand(-2,2),y=mix(y1,y2,t);add(x,y,color,rand(.55,r),rand(0,6.28),1)}
-}
-function leaf(x,y,angle,scale){
- for(let i=0;i<180;i++){
-  const t=rand(0,1),u=rand(-1,1),len=scale*t;
-  const half=Math.sin(Math.PI*t)*scale*.19;
-  const side=u*half;
-  const px=x+Math.cos(angle)*len-Math.sin(angle)*side;
-  const py=y+Math.sin(angle)*len+Math.cos(angle)*side*.65;
-  add(px,py,rand(0,1)>.5?"#78945c":"#496b43",rand(.55,1.15),rand(0,6.28),1);
- }
-}
-function ribbonBow(cx,cy,scale){
- for(const sign of [-1,1]){
-  for(let i=0;i<480;i++){
-   const t=i/480,a=t*Math.PI*2;
-   const x=cx+sign*(scale*.2+Math.cos(a)*scale*.23);
-   const y=cy+Math.sin(a)*scale*.13+Math.sin(a*2)*scale*.035;
-   add(x,y,rand(0,1)>.55?"#d5a84e":"#f0cc75",rand(.7,1.35),rand(0,6.28),4);
-  }
- }
- for(let k=0;k<2;k++){
-  const x=cx+(k?1:-1)*scale*.07;
-  for(let i=0;i<320;i++){const t=rand(0,1);add(x+(k?1:-1)*t*scale*.13,cy+scale*.08+t*scale*.4,rand(0,1)>.5?"#c99945":"#f0ce7b",rand(.65,1.2),rand(0,6.28),4)}
- }
- for(let i=0;i<240;i++){const a=rand(0,Math.PI*2),r=rand(0,scale*.055);add(cx+Math.cos(a)*r,cy+Math.sin(a)*r,"#f3d78c",rand(.8,1.4),rand(0,6.28),4)}
-}
-function butterfly(cx,cy,scale){
- for(let side of [-1,1]){
-  for(let wing=0;wing<2;wing++){
-   const rx=scale*(wing? .16:.22),ry=scale*(wing?.15:.24),ox=side*scale*.045,oy=wing?scale*.11:-scale*.09;
-   for(let i=0;i<560;i++){
-    const a=rand(0,Math.PI*2),r=Math.sqrt(Math.random());
-    let x=ox+side*Math.cos(a)*rx*r,y=oy+Math.sin(a)*ry*r;
-    if(y>0&&wing===0)continue;
-    add(cx+x,cy+y,wing?"#6e9b9a":(Math.random()>.5?"#78b7b2":"#d1d6b0"),rand(.65,1.35),rand(0,6.28),5);
-   }
-  }
- }
- for(let i=0;i<90;i++)add(cx+rand(-1,1)*scale*.018,cy+rand(-.17,.17)*scale,"#d8d8b0",rand(.7,1.25),rand(0,6.28),6);
-}
-function build(){
- particles=[];words=[];
- const unit=Math.min(W*.36,H*.31),cx=W*.5,base=H*.72;
- const flowers=[
-  {x:cx-unit*.55,y:base-unit*1.13,s:unit*.62,a:-.3},
-  {x:cx+unit*.48,y:base-unit*1.15,s:unit*.63,a:.2},
-  {x:cx,y:base-unit*1.48,s:unit*.72,a:.1},
-  {x:cx-unit*.95,y:base-unit*.82,s:unit*.48,a:-.2},
-  {x:cx+unit*.92,y:base-unit*.82,s:unit*.48,a:.3},
-  {x:cx-unit*.12,y:base-unit*.9,s:unit*.53,a:.4},
-  {x:cx+unit*.18,y:base-unit*.91,s:unit*.52,a:-.25}
- ];
- for(const f of flowers){
-  const stemX=cx+(f.x-cx)*.18;
-  stem(stemX,base-10,f.x,f.y+f.s*.12,"#5e804d",230,1.2);
-  sunflower(f.x,f.y,f.s,f.a);
- }
- leaf(cx-unit*.4,base-unit*.38,-2.55,unit*.62);
- leaf(cx+unit*.36,base-unit*.42,-.65,unit*.64);
- leaf(cx-unit*.23,base-unit*.25,-2.8,unit*.43);
- leaf(cx+unit*.2,base-unit*.25,-.4,unit*.42);
- const wrapTop=base-unit*.22,wrapBottom=base+unit*.88;
- for(let i=0;i<3200;i++){
-  const t=rand(0,1),y=mix(wrapTop,wrapBottom,t),half=mix(unit*.43,unit*.2,t);
-  const x=cx+rand(-1,1)*half;
-  add(x,y,rand(0,1)>.65?"#d8c69b":"#9b8b69",rand(.65,1.3),rand(0,6.28),2);
- }
- for(let i=0;i<800;i++){
-  const t=rand(0,1),y=mix(wrapTop,wrapBottom,t),edge=mix(unit*.43,unit*.2,t);
-  const x=cx+(Math.random()>.5?1:-1)*edge;
-  add(x,y,rand(0,1)>.5?"#e1c98f":"#b69c6a",rand(.65,1.2),rand(0,6.28),3);
- }
- ribbonBow(cx,wrapTop+unit*.12,unit*.78);
- butterfly(cx+unit*1.15,base-unit*2.12,unit*.54);
- const labels=["bloom","gold","flora","shine","petals","sunshine","grow"];
- for(let i=0;i<38;i++){
-  const x=rand(W*.08,W*.92),y=rand(H*.2,H*.82);
-  words.push({x,y,text:labels[i%labels.length],a:rand(.16,.48),phase:rand(0,6.28),size:rand(8,11)});
- }
- start=performance.now();
-}
-function resize(){
- W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,1.5);
- canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);
- stars=Array.from({length:Math.min(150,Math.floor(W*H/5200))},()=>({x:rand(0,W),y:rand(0,H),r:rand(.35,1.2),a:rand(.12,.5),p:rand(0,6.28)}));
- build();
-}
-function draw(now){
- ctx.clearRect(0,0,W,H);
- for(const s of stars){ctx.fillStyle="rgba(222,198,128,"+(s.a*(.65+.35*Math.sin(now*.001+s.p)))+")";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}
- const progress=clamp((now-start)/3600,0,1),ease=1-Math.pow(1-progress,3);
- for(const p of particles){
-  const dx=p.tx-p.x,dy=p.ty-p.y;
-  p.vx+=(dx*(.012+ease*.026));p.vy+=(dy*(.012+ease*.026));
-  if(pointer.active){const px=p.x-pointer.x,py=p.y-pointer.y,dist=Math.hypot(px,py);if(dist<90&&dist>0){const force=(90-dist)/90*.65;p.vx+=px/dist*force;p.vy+=py/dist*force}}
-  p.vx*=.79;p.vy*=.79;p.x+=p.vx;p.y+=p.vy;
-  ctx.globalAlpha=progress<1?1:.72+.22*Math.sin(now*.0018+p.phase);
-  ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
- }
- ctx.globalAlpha=1;
- for(const t of words){
-  ctx.globalAlpha=t.a*(.7+.3*Math.sin(now*.001+t.phase));
-  ctx.fillStyle="#d9bd77";ctx.font=t.size+"px Arial";ctx.fillText(t.text,t.x,t.y+Math.sin(now*.0007+t.phase)*5);
- }
- ctx.globalAlpha=1;
- if(progress>=1&&!assembled){assembled=true;caption.classList.add("show");hint.classList.add("hide");}
- raf=requestAnimationFrame(draw);
-}
-canvas.addEventListener("pointermove",e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.active=true},{passive:true});
-canvas.addEventListener("pointerleave",()=>{pointer.active=false},{passive:true});
-window.addEventListener("resize",resize,{passive:true});
-resize();if(!raf)raf=requestAnimationFrame(draw);
+const NS="http://www.w3.org/2000/svg",svg=document.getElementById("bouquetSvg"),stage=document.getElementById("stage"),button=document.getElementById("bloomBtn");
+const make=(tag,attrs,parent)=>{const el=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>el.setAttribute(k,v));if(parent)parent.appendChild(el);return el};
+const defs=make("defs",{},svg),lg=make("linearGradient",{id:"leafGrad",x1:"0",y1:"0",x2:"1",y2:"1"},defs);make("stop",{offset:"0","stop-color":"#a4b978"},lg);make("stop",{offset:"1","stop-color":"#355d38"},lg);
+const cg=make("radialGradient",{id:"centerGrad",cx:"35%",cy:"30%"},defs);make("stop",{offset:"0","stop-color":"#805020"},cg);make("stop",{offset:"1","stop-color":"#2e2116"},cg);
+const flowers=[{x:320,y:105,r:70},{x:220,y:155,r:57},{x:420,y:150,r:60},{x:145,y:225,r:47},{x:500,y:220,r:48},{x:275,y:235,r:52},{x:370,y:235,r:52}],stems=make("g",{},svg);
+flowers.forEach((f,i)=>{const ex=320+(f.x-320)*.3,ey=385;make("path",{d:"M "+ex+" "+ey+" Q "+(ex+(f.x-ex)*.5-15)+" "+((ey+f.y)/2)+" "+f.x+" "+(f.y+f.r*.35),class:"stem"},stems);const lx=ex+(i%2?-1:1)*(35+i*3),ly=300-i*5;make("path",{d:"M "+lx+" "+ly+" Q "+(lx+(i%2?-55:55))+" "+(ly-55)+" "+(lx+(i%2?-68:68))+" "+(ly-7)+" Q "+(lx+(i%2?-30:30))+" "+(ly+15)+" "+lx+" "+ly+"Z",class:"leaf"},stems)});
+const wrap=make("g",{},svg);make("path",{d:"M 210 285 Q 320 315 430 285 L 380 425 Q 320 445 260 425Z",fill:"#c8b48b",opacity:".9"},wrap);make("path",{d:"M 210 285 Q 320 330 430 285",fill:"none",stroke:"#f1e4c4","stroke-width":"3",opacity:".8"},wrap);make("path",{d:"M 320 342 C 285 315 260 345 304 365 C 270 390 303 400 320 374 C 340 402 374 386 337 365 C 380 338 347 315 320 342Z",fill:"#c49a4c",stroke:"#f0d58a","stroke-width":"2"},wrap);
+flowers.forEach((f,i)=>{const g=make("g",{class:"flower",style:"--delay:"+(i*.23)+"s"},svg);for(let j=0;j<22;j++){const a=j*360/22;make("ellipse",{cx:f.x,cy:f.y-f.r*.68,rx:f.r*.23,ry:f.r*.62,transform:"rotate("+a+" "+f.x+" "+f.y+")",fill:j%3===0?"#f8d978":j%3===1?"#e8b83f":"#f1c85e",class:"petal"},g)}make("circle",{cx:f.x,cy:f.y,r:f.r*.46,class:"flower-center"},g);for(let j=0;j<95;j++){const a=j*2.39996,rr=f.r*.42*Math.sqrt((j+.5)/95);make("circle",{cx:f.x+Math.cos(a)*rr,cy:f.y+Math.sin(a)*rr,r:1.15,fill:j%2?"#d19a45":"#382517",opacity:".9"},g)}});
+const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d");let w=0,h=0,d=1,stars=[];
+function resize(){d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(130,Math.floor(w*h/5200))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+.3,a:Math.random()*.45+.1,p:Math.random()*6.28,s:Math.random()*.8+.3}))}
+function frame(t){ctx.clearRect(0,0,w,h);for(const s of stars){const tw=.55+.45*Math.sin(t*.001*s.s+s.p);ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle="rgba(239,211,139,"+(s.a*tw)+")";ctx.fill()}requestAnimationFrame(frame)}
+button.addEventListener("click",()=>{stage.classList.add("bloomed");button.setAttribute("aria-label","Sunflowers have bloomed")});window.addEventListener("resize",resize,{passive:true});resize();requestAnimationFrame(frame);
 })();
-</script>
-</body>
-</html>
+</script></body></html>
