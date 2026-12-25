@@ -10,7 +10,7 @@
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,#090e19 30%,#060910);z-index:0}
 .art{position:absolute;z-index:1;left:50%;top:47%;width:min(100vw,760px);height:min(58vh,570px);transform:translate(-50%,-50%);overflow:visible}
-.art svg{width:100%;height:100%;overflow:visible}
+.art svg{width:100%;height:100%;overflow:visible;opacity:0;transition:opacity 1.2s ease}.art.revealed svg{opacity:.14}
 .cat{filter:drop-shadow(0 10px 24px #0008)}
 .greeting{position:absolute;z-index:4;top:6%;left:0;width:100%;text-align:center;opacity:0;transform:translateY(10px);transition:opacity 1.2s ease,transform 1.2s ease;pointer-events:none}
 .greeting.show{opacity:1;transform:none}.greeting h1{margin:0;color:#f8e8c8;font:clamp(54px,10vw,104px)/1 "Great Vibes",cursive;text-shadow:0 0 15px #ffe5ad66,0 0 40px #ffcf7955}
@@ -61,12 +61,30 @@
 </main>
 <script>
 (()=>{"use strict";
-const c=document.getElementById("fx"),x=c.getContext("2d"),btn=document.getElementById("start"),title=document.getElementById("greeting");
-let w=0,h=0,d=1,parts=[],snow=[],active=false,begin=0,last=0;
+const c=document.getElementById("fx"),x=c.getContext("2d"),btn=document.getElementById("start"),title=document.getElementById("greeting"),art=document.querySelector(".art"),svg=art.querySelector("svg");
+let w=0,h=0,d=1,parts=[],snow=[],active=false,begin=0,last=0,ready=false;
 const rnd=(a,b)=>a+Math.random()*(b-a);
-function resize(){d=Math.min(devicePixelRatio||1,1.25);w=innerWidth;h=innerHeight;c.width=Math.round(w*d);c.height=Math.round(h*d);x.setTransform(d,0,0,d,0,0);parts=[];const count=Math.min(360,Math.floor(w*h/3000));for(let i=0;i<count;i++){let tx=rnd(w*.16,w*.82),ty=rnd(h*.22,h*.78);parts.push({x:rnd(0,w),y:rnd(0,h),tx,ty,r:rnd(.8,2),a:rnd(.25,.8),delay:rnd(0,1),color:["#f7d98d","#fff0cb","#d4e7ff","#eaa2a8"][i%4]})}snow=Array.from({length:Math.min(70,Math.floor(w*h/11000))},()=>({x:rnd(0,w),y:rnd(0,h),r:rnd(.6,1.8),v:rnd(12,28),a:rnd(.25,.7)}))}
-function frame(t){const dt=Math.min(.04,(t-last)/1000||.016);last=t;x.clearRect(0,0,w,h);snow.forEach(s=>{s.y+=s.v*dt;if(s.y>h+3){s.y=-3;s.x=rnd(0,w)}x.globalAlpha=s.a;x.fillStyle="#fff4df";x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fill()});if(active){const elapsed=(t-begin)/1000;parts.forEach(p=>{const v=Math.max(0,Math.min(1,(elapsed-p.delay)*1.5));p.x+=(p.tx-p.x)*.045;p.y+=(p.ty-p.y)*.045;x.globalAlpha=p.a*(.6+.4*Math.sin(t*.003+p.tx));x.fillStyle=p.color;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill()});if(elapsed>1.6)title.classList.add("show")}x.globalAlpha=1;requestAnimationFrame(frame)}
-btn.addEventListener("click",()=>{if(active)return;active=true;begin=performance.now();btn.classList.add("hide")});
+function resize(){d=Math.min(devicePixelRatio||1,1.25);w=innerWidth;h=innerHeight;c.width=Math.round(w*d);c.height=Math.round(h*d);x.setTransform(d,0,0,d,0,0);snow=Array.from({length:Math.min(65,Math.floor(w*h/11000))},()=>({x:rnd(0,w),y:rnd(0,h),r:rnd(.6,1.7),v:rnd(10,25),a:rnd(.2,.65)}))}
+async function makeParticles(){
+ const xml=new XMLSerializer().serializeToString(svg);
+ const img=new Image();
+ img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(xml);
+ await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});
+ const rect=art.getBoundingClientRect(),ow=440,oh=Math.max(260,Math.round(ow*rect.height/rect.width));
+ const off=document.createElement("canvas");off.width=ow;off.height=oh;
+ const ox=off.getContext("2d",{willReadFrequently:true});ox.clearRect(0,0,ow,oh);ox.drawImage(img,0,0,ow,oh);
+ const data=ox.getImageData(0,0,ow,oh).data,pts=[];
+ for(let yy=0;yy<oh;yy+=4)for(let xx=0;xx<ow;xx+=4){const k=(yy*ow+xx)*4;if(data[k+3]>90){pts.push({tx:rect.left+xx/ow*rect.width,ty:rect.top+yy/oh*rect.height,color:data[k]<115?"#f4d58c":data[k+2]>data[k]?"#dceaff":"#fff0d2"})}}
+ for(let i=pts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pts[i],pts[j]]=[pts[j],pts[i]]}
+ const max=1450,step=Math.max(1,Math.ceil(pts.length/max));
+ parts=pts.filter((_,i)=>i%step===0).map(p=>({...p,x:rnd(0,w),y:rnd(0,h),r:rnd(.8,1.65),a:rnd(.55,.95),delay:rnd(0,.45)}));
+ ready=true;
+}
+function frame(t){const dt=Math.min(.04,(t-last)/1000||.016);last=t;x.clearRect(0,0,w,h);
+ snow.forEach(s=>{s.y+=s.v*dt;if(s.y>h+3){s.y=-3;s.x=rnd(0,w)}x.globalAlpha=s.a;x.fillStyle="#fff4df";x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fill()});
+ if(active&&ready){const elapsed=(t-begin)/1000;for(const p of parts){const progress=Math.max(0,Math.min(1,(elapsed-p.delay)/2.25));const ease=1-Math.pow(1-progress,3);const px=p.x+(p.tx-p.x)*ease,py=p.y+(p.ty-p.y)*ease;x.globalAlpha=p.a*(.75+.25*Math.sin(t*.004+p.tx));x.fillStyle=p.color;x.beginPath();x.arc(px,py,p.r,0,Math.PI*2);x.fill()}if(elapsed>2.9){title.classList.add("show");art.classList.add("revealed")}}
+ x.globalAlpha=1;requestAnimationFrame(frame)}
+btn.addEventListener("click",async()=>{if(active)return;btn.classList.add("hide");try{await makeParticles();active=true;begin=performance.now()}catch(e){art.classList.add("revealed");title.classList.add("show")}});
 window.addEventListener("resize",resize,{passive:true});resize();requestAnimationFrame(frame);
 })();
 </script></body></html>
